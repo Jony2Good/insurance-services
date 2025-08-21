@@ -16,10 +16,8 @@ Route::get('/ready', function (Request $request) {
     ], 200);
 });
 
-Route::prefix('v1')->group(function () {  
-    Route::group(['middleware' => 'auth:api'], function () {  
-        Route::post('me', [UserController::class, 'me']);
-        Route::put('me', [UserController::class, 'update']);
-        Route::delete('me', [UserController::class, 'destroy']);
-    });
+Route::prefix('v1')->group(function () {
+    Route::post('me', [UserController::class, 'me']);
+    Route::put('me', [UserController::class, 'update']);
+    Route::delete('me', [UserController::class, 'destroy']);
 });
